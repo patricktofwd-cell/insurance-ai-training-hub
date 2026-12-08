@@ -1,0 +1,584 @@
+<!DOCTYPE html>
+<html lang="zh-HK">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>香港保險團隊 AI 培訓總入口 | Training Hub</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    :root {
+      --background: #f8fafc;
+      --card: #ffffff;
+      --foreground: #0f172a;
+      --muted-foreground: #64748b;
+      --placeholder: #94a3b8;
+      --primary: #0d9488;
+      --primary-foreground: #ffffff;
+      --secondary: #f1f5f9;
+      --secondary-foreground: #1e293b;
+      --border: #e2e8f0;
+      --success: #16a34a;
+      --warning: #d97706;
+    }
+    body { font-family: -apple-system, BlinkMacSystemFont, "PingFang HK", "Microsoft JhengHei", sans-serif; }
+  </style>
+</head>
+<body class="bg-[var(--background)] text-[var(--foreground)] antialiased m-0 p-0">
+  <div class="max-w-5xl mx-auto px-4 py-6 space-y-6">
+    <!-- Hero Header -->
+    <header class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-5 flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+      <div class="space-y-1.5">
+        <div class="flex items-center gap-2 flex-wrap">
+          <span class="px-2.5 py-0.5 text-xs font-semibold rounded-full bg-[var(--primary)] text-[var(--primary-foreground)]">一站式培訓總入口</span>
+          <span class="text-xs text-[var(--muted-foreground)]">HK Insurance AI Enablement Portal</span>
+        </div>
+        <h1 class="text-xl sm:text-2xl font-bold tracking-tight">香港保險團隊 AI 實戰培訓中心</h1>
+        <p class="text-xs sm:text-sm text-[var(--muted-foreground)]">
+          Stage 1 初級（Gemini ＋ NotebookLM）➔ Stage 2 進階（Antigravity）· 課程、Prompt 庫、簡報索引、自測及合規守則一網打盡
+        </p>
+      </div>
+      <div class="flex flex-wrap gap-2 shrink-0 text-xs">
+        <span class="px-3 py-1.5 rounded-lg bg-[var(--secondary)] text-[var(--secondary-foreground)] font-medium border border-[var(--border)]">4 堂工作坊</span>
+        <span class="px-3 py-1.5 rounded-lg bg-[var(--secondary)] text-[var(--secondary-foreground)] font-medium border border-[var(--border)]">14 個實戰 Prompt</span>
+      </div>
+    </header>
+
+    <!-- Navigation Tabs -->
+    <nav class="flex overflow-x-auto whitespace-nowrap gap-2 pb-1 border-b border-[var(--border)]" role="tablist">
+      <button onclick="switchTab('curriculum')" id="tab-curriculum" class="tab-btn px-4 py-2 text-sm font-semibold rounded-t-lg border-b-2 border-[var(--primary)] text-[var(--primary)]">
+        📚 兩階段課程大綱
+      </button>
+      <button onclick="switchTab('prompts')" id="tab-prompts" class="tab-btn px-4 py-2 text-sm font-medium rounded-t-lg border-b-2 border-transparent text-[var(--muted-foreground)] hover:text-[var(--foreground)]">
+        📋 實戰 Prompt 庫 (14)
+      </button>
+      <button onclick="switchTab('decks')" id="tab-decks" class="tab-btn px-4 py-2 text-sm font-medium rounded-t-lg border-b-2 border-transparent text-[var(--muted-foreground)] hover:text-[var(--foreground)]">
+        🎞️ 兩套簡報精華與檔案
+      </button>
+      <button onclick="switchTab('quiz')" id="tab-quiz" class="tab-btn px-4 py-2 text-sm font-medium rounded-t-lg border-b-2 border-transparent text-[var(--muted-foreground)] hover:text-[var(--foreground)]">
+        🎯 課前程度自測
+      </button>
+      <button onclick="switchTab('compliance')" id="tab-compliance" class="tab-btn px-4 py-2 text-sm font-medium rounded-t-lg border-b-2 border-transparent text-[var(--muted-foreground)] hover:text-[var(--foreground)]">
+        🛡️ 合規與公式速查
+      </button>
+    </nav>
+
+    <!-- ==================== TAB 1: CURRICULUM ==================== -->
+    <section id="panel-curriculum" class="space-y-4">
+      <!-- Two Stage Overview -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-5 space-y-3">
+          <div class="flex items-center justify-between">
+            <span class="px-2.5 py-0.5 text-xs font-semibold rounded bg-[var(--primary)] text-[var(--primary-foreground)]">Stage 1 · 初級實戰篇</span>
+            <span class="text-xs text-[var(--muted-foreground)]">第 1–2 堂 · 全體同事必學</span>
+          </div>
+          <h2 class="text-lg font-bold">Google Gemini ＋ NotebookLM</h2>
+          <p class="text-xs sm:text-sm text-[var(--muted-foreground)]">零門檻起步，解決每日 80% 溝通、語音筆記整理、FNA 思路、模擬對練及零老作查保單條款。</p>
+          <div class="space-y-2 text-xs sm:text-sm pt-1">
+            <div class="p-3 rounded-lg bg-[var(--secondary)] space-y-1">
+              <div class="font-bold">第 1 堂｜Gemini 日常效率與對練（75 分鐘）</div>
+              <div class="text-[var(--muted-foreground)]">• R-C-T-F 萬用公式 ＋ 手機廣東話語音輸入</div>
+              <div class="text-[var(--muted-foreground)]">• WhatsApp 溫度跟進、會議摘要、FNA 缺口與魔鬼客對練</div>
+              <div class="text-[var(--primary)] font-medium">📌 48h 功課：用語音輸入整理 1 份見客摘要（去識別化）</div>
+            </div>
+            <div class="p-3 rounded-lg bg-[var(--secondary)] space-y-1">
+              <div class="font-bold">第 2 堂｜NotebookLM 零老作知識庫（90 分鐘）</div>
+              <div class="text-[var(--muted-foreground)]">• 上載官方小冊子/條款 PDF，附頁數引用對比計劃</div>
+              <div class="text-[var(--muted-foreground)]">• 複雜條款白話翻譯、英文核保 Pending 轉廣東話清單</div>
+              <div class="text-[var(--primary)] font-medium">📌 48h 功課：上載 2 份 PDF 產出對比表並核對頁數</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-5 space-y-3">
+          <div class="flex items-center justify-between">
+            <span class="px-2.5 py-0.5 text-xs font-semibold rounded bg-[var(--warning)] text-white">Stage 2 · 進階系統篇</span>
+            <span class="text-xs text-[var(--muted-foreground)]">第 3–4 堂 · 進階與領袖升級</span>
+          </div>
+          <h2 class="text-lg font-bold">Antigravity AI Agent 自動化</h2>
+          <p class="text-xs sm:text-sm text-[var(--muted-foreground)]">從「一問一答」升級為 AI Agent 直接執行——自動整理 PDF 單據、畫圖表出 `.pptx` 簡報及封裝團隊專屬 Skills。</p>
+          <div class="space-y-2 text-xs sm:text-sm pt-1">
+            <div class="p-3 rounded-lg bg-[var(--secondary)] space-y-1">
+              <div class="font-bold">第 3 堂｜由問答變執行（90 分鐘）</div>
+              <div class="text-[var(--muted-foreground)]">• 一鍵生成客戶醫療方案比較簡報（`.pptx` 連數據圖表）</div>
+              <div class="text-[var(--muted-foreground)]">• 批量理賠收據分類、核對缺漏文件、製作互動網頁工具</div>
+              <div class="text-[var(--primary)] font-medium">📌 課堂實戰：現場產出一份 6 頁客戶比較簡報</div>
+            </div>
+            <div class="p-3 rounded-lg bg-[var(--secondary)] space-y-1">
+              <div class="font-bold">第 4 堂｜Skills 封裝與團隊複製（90 分鐘）</div>
+              <div class="text-[var(--muted-foreground)]">• 封裝個人風格社媒寫手（IG / 小紅書 / Reels + 合規檢查）</div>
+              <div class="text-[var(--muted-foreground)]">• 建立團隊共用《核保預檢清單 Skill》，新人即用</div>
+              <div class="text-[var(--primary)] font-medium">📌 畢業功課：於例會分享 1 個專屬 Skill 或自動化工作流</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Trainer Playbook & Grading -->
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-5 space-y-3">
+        <h3 class="text-base font-bold">🎓 講師指引：解決認知參差 &amp; 常見抗拒應對</h3>
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs sm:text-sm">
+          <div class="p-3 rounded-lg border border-[var(--border)] space-y-1">
+            <div class="font-bold">「我打字好慢，唔識打長 Prompt」</div>
+            <div class="text-[var(--muted-foreground)]">即場示範手機 Gemini <strong>語音輸入</strong>（撳住個咪講廣東話當同新秘書講嘢），完全唔使打字。</div>
+          </div>
+          <div class="p-3 rounded-lg border border-[var(--border)] space-y-1">
+            <div class="font-bold">「AI 寫啲嘢好假好似機械人」</div>
+            <div class="text-[var(--muted-foreground)]">喺 Format 加一句：「用香港人平時 WhatsApp 傾計語氣，用『你』唔好用『您』，禁用客套結尾」。</div>
+          </div>
+          <div class="p-3 rounded-lg border border-[var(--border)] space-y-1">
+            <div class="font-bold">課後功課 3 級評分標準</div>
+            <div class="text-[var(--muted-foreground)]">⭐ 合格（有交＋無洩漏 PII）｜⭐⭐ 良好（善用 R-C-T-F）｜⭐⭐⭐ 優秀（有第二輪追問優化）。</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 2: PROMPT LIBRARY ==================== -->
+    <section id="panel-prompts" class="hidden space-y-4">
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-3">
+        <div class="flex flex-col sm:flex-row gap-3">
+          <input id="searchInput" type="text" placeholder="搜尋關鍵字（例如：WhatsApp、危疾、Pending、Antigravity、FNA...）"
+            oninput="renderPrompts()"
+            class="flex-1 px-3 py-2 text-sm rounded-lg border border-[var(--border)] bg-[var(--background)] text-[var(--foreground)] placeholder-[var(--placeholder)] focus:outline-none focus:ring-2 focus:ring-[var(--primary)]" />
+          <select id="levelFilter" onchange="renderPrompts()"
+            class="px-3 py-2 text-sm rounded-lg border border-[var(--border)] bg-[var(--background)] text-[var(--foreground)]">
+            <option value="all">全部階段 (Stage 1–2)</option>
+            <option value="L1">Stage 1 · Gemini 日常效率</option>
+            <option value="L2">Stage 1 · NotebookLM 條款與文書</option>
+            <option value="L3">Stage 1 · FNA 與模擬對練</option>
+            <option value="L4">Stage 2 · Antigravity 進階自動化</option>
+          </select>
+        </div>
+        <div class="flex flex-wrap gap-2" id="categoryPills">
+          <button onclick="setCategory('all')" data-cat="all" class="cat-pill px-3 py-1 text-xs font-medium rounded-full bg-[var(--primary)] text-[var(--primary-foreground)]">全部場景</button>
+          <button onclick="setCategory('客戶溝通')" data-cat="客戶溝通" class="cat-pill px-3 py-1 text-xs font-medium rounded-full bg-[var(--secondary)] text-[var(--secondary-foreground)]">💬 客戶溝通</button>
+          <button onclick="setCategory('保單條款')" data-cat="保單條款" class="cat-pill px-3 py-1 text-xs font-medium rounded-full bg-[var(--secondary)] text-[var(--secondary-foreground)]">📑 保單條款</button>
+          <button onclick="setCategory('核保理賠')" data-cat="核保理賠" class="cat-pill px-3 py-1 text-xs font-medium rounded-full bg-[var(--secondary)] text-[var(--secondary-foreground)]">🏥 核保 / 理賠</button>
+          <button onclick="setCategory('FNA分析')" data-cat="FNA分析" class="cat-pill px-3 py-1 text-xs font-medium rounded-full bg-[var(--secondary)] text-[var(--secondary-foreground)]">📊 FNA / 對練</button>
+          <button onclick="setCategory('社媒內容')" data-cat="社媒內容" class="cat-pill px-3 py-1 text-xs font-medium rounded-full bg-[var(--secondary)] text-[var(--secondary-foreground)]">📱 社媒內容</button>
+        </div>
+      </div>
+      <div id="promptGrid" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+    </section>
+
+    <!-- ==================== TAB 3: SLIDE DECKS INDEX ==================== -->
+    <section id="panel-decks" class="hidden space-y-4">
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-5 space-y-3">
+          <div class="flex items-center justify-between">
+            <span class="px-2.5 py-0.5 text-xs font-semibold rounded bg-[var(--primary)] text-[var(--primary-foreground)]">PowerPoint #1 · 10 頁</span>
+            <span class="text-xs text-[var(--muted-foreground)]">少字多圖 ＋ 真人圖 ＋ 圖表</span>
+          </div>
+          <h2 class="text-base sm:text-lg font-bold">Stage 1 初級實戰篇：Gemini ＋ NotebookLM</h2>
+          <a href="slides/Stage1_Gemini_NotebookLM_Workshop.pptx" download class="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] text-xs sm:text-sm font-semibold hover:opacity-90">
+            ⬇️ 下載 Stage 1 簡報 (.pptx)
+          </a>
+          <ul class="text-xs sm:text-sm space-y-1.5 text-[var(--muted-foreground)]">
+            <li>• <strong>P.1–2</strong>：顧問實景封面 ＋ 1+1 Buddy 拍檔制</li>
+            <li>• <strong>P.3–4</strong>：《每週慳返 6.6 小時對比圖》＋ PDPO 三不原則</li>
+            <li>• <strong>P.5–7</strong>：Gemini R-C-T-F 公式、三大場景與 48h 功課</li>
+            <li>• <strong>P.8–10</strong>：NotebookLM《條款準確度圖表》、對比實戰與總結</li>
+          </ul>
+        </div>
+
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-5 space-y-3">
+          <div class="flex items-center justify-between">
+            <span class="px-2.5 py-0.5 text-xs font-semibold rounded bg-[var(--warning)] text-white">PowerPoint #2 · 9 頁</span>
+            <span class="text-xs text-[var(--muted-foreground)]">少字多圖 ＋ 真人圖 ＋ 圖表</span>
+          </div>
+          <h2 class="text-base sm:text-lg font-bold">Stage 2 進階系統篇：Antigravity 實戰</h2>
+          <a href="slides/Stage2_Antigravity_Advanced_Workshop.pptx" download class="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-[var(--warning)] text-white text-xs sm:text-sm font-semibold hover:opacity-90">
+            ⬇️ 下載 Stage 2 簡報 (.pptx)
+          </a>
+          <ul class="text-xs sm:text-sm space-y-1.5 text-[var(--muted-foreground)]">
+            <li>• <strong>P.1–3</strong>：Agent 封面、《Stage 1 vs Stage 2 能力對比圖》、覆核守則</li>
+            <li>• <strong>P.4–6</strong>：一鍵出 `.pptx` 簡報、理賠 PDF 整理、互動網頁工具</li>
+            <li>• <strong>P.7–9</strong>：封裝團隊專屬 Skills（寫手/核保/簡報）、畢業任務與總結</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 4: LEVEL CHECK QUIZ ==================== -->
+    <section id="panel-quiz" class="hidden space-y-4">
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-5 space-y-5">
+        <div>
+          <h2 class="text-lg font-bold">課前 5 題 AI 程度自測</h2>
+          <p class="text-xs sm:text-sm text-[var(--muted-foreground)]">誠實回答以下 5 題，系統會建議你的起點組別及優先學習階段。</p>
+        </div>
+        <div id="quizContainer" class="space-y-4"></div>
+        <div class="flex items-center gap-3 pt-2">
+          <button onclick="calculateQuiz()" class="px-5 py-2.5 text-sm font-semibold rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] hover:opacity-90">
+            查看我的分級結果
+          </button>
+          <button onclick="resetQuiz()" class="px-4 py-2.5 text-sm font-medium rounded-lg border border-[var(--border)] text-[var(--muted-foreground)] hover:text-[var(--foreground)]">
+            重設
+          </button>
+        </div>
+        <div id="quizResult" class="hidden p-4 rounded-xl border border-[var(--border)] bg-[var(--secondary)] space-y-2"></div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 5: COMPLIANCE & TOOLS ==================== -->
+    <section id="panel-compliance" class="hidden space-y-4">
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-5 space-y-3">
+          <h2 class="text-base font-bold flex items-center gap-2">🚨 PDPO 私隱去識別化檢查表</h2>
+          <p class="text-xs text-[var(--muted-foreground)]">每次貼上資料給 AI 前，請先完成以下檢查：</p>
+          <div class="space-y-2 text-xs sm:text-sm">
+            <label class="flex items-start gap-2.5 p-2.5 rounded-lg border border-[var(--border)] cursor-pointer">
+              <input type="checkbox" class="mt-0.5 accent-[var(--primary)]" />
+              <span>已刪除<strong>客戶姓名、英文全名、花名</strong>（改用「客戶 A」或「35歲男士」）</span>
+            </label>
+            <label class="flex items-start gap-2.5 p-2.5 rounded-lg border border-[var(--border)] cursor-pointer">
+              <input type="checkbox" class="mt-0.5 accent-[var(--primary)]" />
+              <span>已刪除<strong>香港身份證號碼 (HKID)、電話、電郵、住址</strong></span>
+            </label>
+            <label class="flex items-start gap-2.5 p-2.5 rounded-lg border border-[var(--border)] cursor-pointer">
+              <input type="checkbox" class="mt-0.5 accent-[var(--primary)]" />
+              <span>已遮蓋或刪除<strong>保單號碼、銀行戶口、醫療報告上的姓名</strong></span>
+            </label>
+            <label class="flex items-start gap-2.5 p-2.5 rounded-lg border border-[var(--border)] cursor-pointer">
+              <input type="checkbox" class="mt-0.5 accent-[var(--primary)]" />
+              <span>已核對所有<strong>保費數字、條款及回報</strong>均以公司官方 Proposal 為準</span>
+            </label>
+          </div>
+        </div>
+
+        <div class="space-y-4">
+          <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-5 space-y-3">
+            <h2 class="text-base font-bold">🧰 萬用提問公式：R-C-T-F</h2>
+            <div class="grid grid-cols-1 gap-2 text-xs sm:text-sm">
+              <div class="p-2.5 rounded-lg border border-[var(--border)]"><strong class="text-[var(--primary)]">R - Role（角色）</strong>：你係一位經驗豐富、說話親切的香港資深保險顧問…</div>
+              <div class="p-2.5 rounded-lg border border-[var(--border)]"><strong class="text-[var(--primary)]">C - Context（背景）</strong>：客戶背景（去識別化）+ 目前情況 + 對方顧慮…</div>
+              <div class="p-2.5 rounded-lg border border-[var(--border)]"><strong class="text-[var(--primary)]">T - Task（任務）</strong>：寫一段 WhatsApp / 整理會議摘要 / 對比兩份醫療計劃…</div>
+              <div class="p-2.5 rounded-lg border border-[var(--border)]"><strong class="text-[var(--primary)]">F - Format（格式）</strong>：香港廣東話口語、100字內、分點列出、唔好用「您」…</div>
+            </div>
+          </div>
+
+          <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-5 space-y-3">
+            <h2 class="text-base font-bold">⚡ 工具選用速查</h2>
+            <ul class="text-xs sm:text-sm space-y-2 text-[var(--muted-foreground)]">
+              <li>• <strong class="text-[var(--foreground)]">Stage 1｜Google Gemini</strong>：寫 WhatsApp、整理語音筆記、FNA 思路、Role-play 對練。</li>
+              <li>• <strong class="text-[var(--foreground)]">Stage 1｜NotebookLM</strong>：查真實保單條款、自付費、等候期、不保事項 PDF（零老作）。</li>
+              <li>• <strong class="text-[var(--foreground)]">Stage 2｜Antigravity</strong>：批量整理單據、一鍵生成 `.pptx` 簡報、封裝團隊專屬 Skills。</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <div id="toast" class="fixed bottom-5 right-5 hidden px-4 py-2.5 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] text-xs sm:text-sm font-semibold shadow-lg">
+    ✅ 已複製 Prompt！貼到對應 AI 工具即可使用
+  </div>
+
+  <script>
+    const PROMPTS = [
+      {
+        id: 1, level: 'L1', cat: '客戶溝通', tool: 'Gemini',
+        title: 'WhatsApp 溫度跟進（唔硬銷約見）',
+        desc: '適合舊客問候、報價後無覆，或想自然約見面傾計。',
+        prompt: `你係一位擁有 10 年經驗、說話親切自然嘅香港資深理財顧問。\n背景：客戶係 [32歲新手媽媽 / 舊客]，[上星期問過醫療保但未覆 / 半年無聯絡]。\n任務：幫我寫 2 個唔同語氣嘅 WhatsApp 跟進訊息（版本A：輕鬆關心；版本B：提供一個實用小貼士再順便約 15 分鐘飲杯嘢）。\n格式要求：用香港廣東話口語（用「你」，唔好用「您」），每個版本 80 字以內，語氣真誠唔好有推銷感，最多加 2 個自然 Emoji。`,
+        exampleInput: '32歲新手媽媽，上星期問過自願醫保但未覆',
+        exampleOutput: '【版本A】哈囉！呢排湊住 BB 應該好忙喇 👶 見你上星期提過想睇下醫保，唔知呢幾日有冇得閒？唔急覆㗎，純粹想關心下你近況！\n【版本B】最近見到好多媽媽問起 BB 出世後醫療點配最抵，順便諗起你！如果呢兩星期得閒，不如約 15 分鐘飲杯咖啡傾下，幫你簡單格下價？☕'
+      },
+      {
+        id: 2, level: 'L1', cat: '核保理賠', tool: 'Gemini',
+        title: '見客語音筆記 ➔ 結構化會議摘要',
+        desc: '見完客用語音輸入講 1 分鐘重點，一秒變成專業紀錄同 Action Plan。',
+        prompt: `你係我嘅專業行政秘書。以下係我見完 [客戶A] 後用語音記錄嘅零散筆記（已去識別化）：\n「[貼上你嘅語音輸入文字]」\n請幫我整理成一份清晰嘅《見客會議摘要》，分四部分輸出：\n1. 客戶現況與家庭重點\n2. 客戶最關心嘅問題 / 痛點\n3. 我承諾咗會跟進嘅事項（Action Items）\n4. 建議下次聯絡嘅時間同切入點`,
+        exampleInput: '啱啱見完個客，34歲做IT，有個2歲女，供樓萬八。最近體檢有輕微脂肪肝驚遲啲買唔到，預算每月加多2000-2500蚊，應承咗下星期三前send兩份醫保危疾對比，仲要問核保脂肪肝點計。',
+        exampleOutput: '1. 客戶現況：34歲IT業、育有2歲女、月供樓HK$18,000、有輕微脂肪肝。\n2. 核心痛點：擔心體檢異常影響投保，預算 HK$2,000–$2,500/月。\n3. Action Items：下週三前發 2 份方案對比；內部查詢脂肪肝核保要求。\n4. 下次聯絡：週二晚先發核保方向定心，週三約 15 分鐘線上講解。'
+      },
+      {
+        id: 3, level: 'L1', cat: '客戶溝通', tool: 'Gemini',
+        title: '生硬文字改寫成「專業得嚟有溫度」',
+        desc: '寫好一段字但覺得太官腔或者太直接，叫 AI 幫你執靚語氣。',
+        prompt: `請幫我潤飾以下發給客戶的訊息，保留原本意思，但語氣要改為「專業、有同理心、像香港朋友對話一樣自然」，避免出現「希望以上資訊對您有所幫助」呢類機械人句子：\n「[貼上你原本寫好嘅草稿]」`,
+        exampleInput: '陳生你好，你份保單下個月續保，保費加了8%，請確認是否繼續供款，如有問題請聯絡我。',
+        exampleOutput: '哈囉！提提你下個月就到續保期啦～留意到今年保費因應醫療通脹輕微調整咗約 8%，如果你想睇下點樣微調墊底費或者保障嚟慳返啲保費，隨時話我知，我幫你計一計！'
+      },
+      {
+        id: 4, level: 'L2', cat: '保單條款', tool: 'NotebookLM',
+        title: '雙計劃醫療 / 危疾條款精準對比表',
+        desc: '喺 NotebookLM 上載兩份產品小冊子 PDF 後使用，附頁數引用，零老作。',
+        prompt: `請只根據我上載嘅兩份產品資料（[Plan A 名稱] 與 [Plan B 名稱]），用比較表格列出以下項目：\n1. 每年保障上限 / 終身保障額\n2. 自付費（墊底費）選項\n3. 未知已有疾病等候期\n4. 主要不保事項或特別限制\n請在每個重點旁標註資料來源頁數；如果文件無提及，請直接寫「文件未有列明」。`,
+        exampleInput: '上載了兩份醫療小冊子 PDF（標準自願醫保 vs 高端半私家醫療）',
+        exampleOutput: '• 每年上限：Plan A HK$42萬 [p.3] ｜ Plan B HK$1,000萬 [p.2]\n• 自付費：Plan A 無 [p.3] ｜ Plan B 可選 $0 / $16,000 / $25,000 [p.4]\n• 未知已有疾病：兩者均設 3 年等候期 [p.8]'
+      },
+      {
+        id: 5, level: 'L2', cat: '保單條款', tool: 'NotebookLM',
+        title: '複雜條款「白話文」翻譯器',
+        desc: '將難明嘅保單條款（如「合理及慣常費用」）變成普通人都聽得明嘅例子。',
+        prompt: `請根據上載文件中關於「[條款名稱，例如：合理及慣常費用 / 醫療必需]」嘅定義，用香港人日常聽得明嘅廣東話口語寫一段 120 字內嘅解釋，並附帶一個簡單生活例子，令 [50歲家庭主婦 / 唔熟保險嘅後生仔] 一聽就明。`,
+        exampleInput: '條款：「合理及慣常費用 (Reasonable and Customary Charges)」',
+        exampleOutput: '「合理及慣常」即係保險公司會睇返全香港同級私家醫院做同一樣手術嘅「市價」。好似去餐廳食飯咁，一碟乾炒牛河正常賣 $70–$120，如果某間餐廳突然收你 $800，保險公司就只會按正常市價範圍去賠。'
+      },
+      {
+        id: 6, level: 'L2', cat: '核保理賠', tool: 'Gemini',
+        title: '核保 Pending Memo ➔ 客戶補充文件清單',
+        desc: '收到核保部英文/官腔 Pending 要求，即刻轉成清晰易明嘅客戶指引。',
+        prompt: `你係一位細心嘅香港保險顧問。我收到核保部對 [客戶A] 嘅 Pending Memo 要求（已刪除姓名及保單號）：\n「[貼上 Pending 要求內容]」\n請幫我：\n1. 用安撫、正面積極嘅語氣寫一段 WhatsApp 俾客戶，解釋點解需要呢份資料，並用點列式（1, 2, 3）寫清楚要準備咩文件。\n2. 提醒客戶文件要注意嘅細節（例如醫生簽名、日期、覆診紀錄範圍），避免交漏再等。`,
+        exampleInput: 'UW Pending: 1. APS for Hypertension diagnosed in 2022 (latest 2 follow-ups & medication). 2. Fasting Lipid Profile & LFT within 3 months.',
+        exampleOutput: '哈囉！核保部剛剛睇完你份申請，整體好順利，只係想補少少資料幫你批得更穩陣 🙏 需要準備：\n1️⃣ 2022年起高血壓嘅最近 2 次覆診病歷摘要（需列明藥名及劑量）\n2️⃣ 近 3 個月內嘅空腹血脂及肝功能驗血報告'
+      },
+      {
+        id: 7, level: 'L2', cat: '核保理賠', tool: 'Gemini',
+        title: '醫院 / 診所正式跟進電郵（中/英文）',
+        desc: '幫客戶向診所或醫生查詢醫療報告進度、索取收據副本或澄清病歷。',
+        prompt: `請幫我以保險顧問代表身份（已獲客戶授權），草擬一封禮貌、簡潔、專業的 [英文 / 繁體中文] 電郵給診所職員：\n目的：[查詢醫療報告進度 / 申請補發正式收據及病歷摘要]\n參考資料（去識別化）：[病人就診日期：YYYY-MM-DD，主診醫生：Dr. X]\n要求：列明需要文件項目、詢問預計完成時間及所需行政費用，方便我轉達客戶。`
+      },
+      {
+        id: 8, level: 'L3', cat: 'FNA分析', tool: 'Gemini',
+        title: '見客前 5 分鐘 FNA 保障缺口戰略簡報',
+        desc: '見客前輸入客戶背景，幫你預判風險盲點同準備啟發性問題。',
+        prompt: `你係一位資深香港認證財務策劃師 (CFP)。\n客戶畫像（已去識別化）：[36歲男士，已婚，太太全職照顧2歲小朋友，月入HK$65,000，有30年按揭剩餘600萬，目前只有公司團體醫保]。\n請為我準備一份《見客前戰略簡報》：\n1. 分析佢現時面臨嘅 3 大保障缺口（按風險嚴重程度排序）\n2. 列出 5 條「唔帶推銷感、但令佢自己反思風險」嘅提問\n3. 建議今次 45 分鐘會面應該優先傾邊 2 個主題`
+      },
+      {
+        id: 9, level: 'L3', cat: 'FNA分析', tool: 'Gemini',
+        title: 'AI 魔鬼客戶對練（拒絕處理 Role-play）',
+        desc: '同 AI 進行多回合實戰過招，最後仲可以叫 AI 幫你逐句評分。',
+        prompt: `我想同你做一個保險銷售實戰對練。\n請你扮演一位 [38歲中環金融業男士，覺得自己公司醫保已經好夠用，而且份人比較講求數據同理性，對保險 Agent 有少少戒心]。\n規則：\n1. 你每次只講一句客戶嘅回應（用香港廣東話口語），等我回覆。\n2. 如果我講得太硬銷或者邏輯唔夠強，請自然咁反駁我（例如「咁貴」、「我再睇下先」）。\n3. 當我講「結束對練」，請你即刻變身成為「資深銷售教練」，就我剛才嘅同理心、提問技巧同回應邏輯評分（10分滿分），並提供 2 句更好嘅示範金句。\n準備好請由你講第一句開場白！`,
+        exampleInput: '對練結束後，AI 教練點評示例',
+        exampleOutput: '【教練點評 5/10】剛才直接話「離職就無公司保」令客戶產生防衛。建議金句：「大公司醫保加上你美股現金流平時好夠用；不過好多金融客會加一份『高墊底費高端醫保』，目的係萬一有大病唔使喺跌市時被迫低位沽美股套現！」'
+      },
+      {
+        id: 10, level: 'L3', cat: 'FNA分析', tool: 'Gemini',
+        title: '「我有買基金/美股，唔使買保險」應對框架',
+        desc: '針對理性投資型客戶，建立「攻守兼備」嘅專業資產配置邏輯。',
+        prompt: `當一個有投資習慣嘅客戶同我講：「[我有自己買美股同基金，回報高過保險好多，唔使買危疾/儲蓄保啦]」。\n請幫我用「認同 ➔ 轉折 ➔ 提問」三步曲，提供 2 個有邏輯、唔踩低股票、同時突出保險「現金流確定性 / 槓桿鎖定風險」功能嘅回應角度（香港廣東話口語，每段約 100 字）。`
+      },
+      {
+        id: 11, level: 'L4', cat: '社媒內容', tool: 'Gemini',
+        title: '一材多用：IG 圖文 + 小紅書 + 60秒 Reels 腳本',
+        desc: '將一個日常理賠經驗或新聞概念，10 分鐘變成三個平台嘅合規內容。',
+        prompt: `你係一位擅長香港保險個人品牌經營嘅內容總監。\n主題素材（已去識別化）：[最近幫一位30幾歲客戶處理急性盲腸炎理賠，私立醫院埋單 8 萬幾，好彩有高端醫療全數包底]。\n請將呢個素材轉化成以下 3 個平台內容，語氣要貼地、真誠、絕不硬銷，並避開「保證」、「穩賺」、「最高回報」等敏感違規字眼：\n1. IG Carousel 5頁圖文大綱（每頁標題 + 一句重點）\n2. 小紅書帖文（3個吸睛標題 + 300字正文 + 5個香港保險相關 Hashtag）\n3. 60秒 Reels / Shorts 拍攝腳本（標明前3秒黃金 Hook、畫面建議同口播對白）`,
+        exampleInput: '主題：30幾歲客戶急性盲腸炎，私家醫院住3日埋單 8 萬幾',
+        exampleOutput: '【Reels 前 3 秒 Hook】「原來割個盲腸，喺香港私家醫院住 3 日可以埋單 8 萬幾？如果你以為自己公司醫保夠賠，一定要睇埋落去…」'
+      },
+      {
+        id: 12, level: 'L4', cat: '社媒內容', tool: 'Gemini Gems',
+        title: '建立《我的個人風格寫手》Gem 設定指令',
+        desc: '貼入 Gemini Gems 的 System Instructions，以後寫嘢即刻似返你自己！',
+        prompt: `【貼入 Gemini Gems 系統指令】\n你係我嘅專屬內容及文案助理。請嚴格遵守以下風格與合規守則：\n1. 語言：香港繁體中文（廣東話書面語，稱呼讀者為「你」或「大家」，唔好用「您」）。\n2. 語氣：專業得嚟似朋友傾計，多用具體生活場景，少講空泛大道理，避免過多感嘆號。\n3. 合規紅線：絕不提及任何保證回報承諾、不誇大療效或理賠結果、不貶低其他同業或公司。\n4. 我的代表性寫作範例（請模仿以下節奏同用字）：\n[貼上 2–3 篇你過去寫得最滿意嘅帖文或 WhatsApp]`
+      },
+      {
+        id: 13, level: 'L4', cat: '保單條款', tool: 'Antigravity',
+        title: '一鍵生成客戶醫療方案比較簡報 (.pptx)',
+        desc: 'Stage 2 進階：唔使自己砌 PowerPoint，直接叫 Antigravity 畫圖表兼出簡報！',
+        prompt: `請幫我製作一份 6 頁的客戶醫療方案對比 PowerPoint (.pptx)，採用「少字多圖 + 圖表分析」風格：\n1. 客戶背景（去識別化）：[35歲男士，已婚，考慮緊 Plan A (標準自願醫保) vs Plan B (高端半私家醫療，墊底費 HK$25,000)]\n2. 請用數據圖表比較兩者每年保費及累計 10 年保費差異，並用清晰對比卡列出保障上限與保障缺口。\n3. 最後一頁附上我的顧問建議總結，輸出為 /home/antigravity/Client_Medical_Comparison.pptx。`,
+        exampleInput: '輸入兩個計劃嘅年費及保障上限數據',
+        exampleOutput: 'Antigravity 會自動寫 Python 繪製 300-DPI 保費對比圖表，並直接產出一份排版整齊、可直接用嚟見客嘅 .pptx 簡報檔案。'
+      },
+      {
+        id: 14, level: 'L4', cat: '核保理賠', tool: 'Antigravity',
+        title: '將團隊 SOP 封裝成專屬 Antigravity Skill',
+        desc: 'Stage 2 進階：將頂尖顧問嘅核保/理賠經驗寫成 Skill，全團隊可重複調用。',
+        prompt: `請幫我建立一個名為「team-uw-precheck」的 Antigravity Skill：\n目的：每次團隊同事收到客戶體檢異常（例如高血壓、脂肪肝、甲狀腺結節）時，自動根據我哋團隊整理嘅核保經驗清單，提醒同事：\n1. 投保前必須向客戶索取邊幾份報告\n2. 邊啲情況容易有 Loading 或不保事項\n3. 自動草擬一段安撫客戶嘅廣東話 WhatsApp 解釋。`,
+        exampleInput: '團隊常見 5 種體檢異常核保注意事項',
+        exampleOutput: 'Antigravity 會將規則封裝成一個永久 Skill，日後任何同事只需講「用 team-uw-precheck 幫我睇下呢個脂肪肝個案」，即刻自動輸出標準化專業建議！'
+      }
+    ];
+
+    const QUIZ_QUESTIONS = [
+      {
+        q: '1. 你平時工作有幾常使用 AI 工具（例如 Gemini、ChatGPT、Poe）？',
+        opts: [
+          { text: '幾乎無用過，或者試過一兩次唔知點問', score: 0 },
+          { text: '間中會用嚟問下問題、寫下簡單草稿', score: 1 },
+          { text: '幾乎每日都用，有自己常用嘅提問方式', score: 2 }
+        ]
+      },
+      {
+        q: '2. 你有無試過用「專屬知識庫工具」（例如 NotebookLM）去上載保單小冊子 PDF 並對比條款？',
+        opts: [
+          { text: '未聽過 / 未試過', score: 0 },
+          { text: '聽過但未真正用於日常見客工作', score: 1 },
+          { text: '已經用緊，識得叫 AI 標註頁數同防老作', score: 2 }
+        ]
+      },
+      {
+        q: '3. 當 AI 寫出嚟嘅文案「好假、好似機械人」時，你通常點做？',
+        opts: [
+          { text: '放棄唔用，覺得自己寫仲快', score: 0 },
+          { text: '自己手動由頭改到尾', score: 1 },
+          { text: '會用追問指令調整佢嘅角色、語氣同格式（R-C-T-F）', score: 2 }
+        ]
+      },
+      {
+        q: '4. 關於保險業私隱合規（PDPO），你清楚邊啲客戶資料絕對唔可以貼入公開 AI 嗎？',
+        opts: [
+          { text: '唔太清楚，正想學點樣安全使用', score: 0 },
+          { text: '大概知唔好放身份證同電話，但細節未肯定', score: 1 },
+          { text: '好清楚，每次都會先做「去識別化」先輸入', score: 2 }
+        ]
+      },
+      {
+        q: '5. 你最希望今次培訓幫你解決邊個層面嘅問題？',
+        opts: [
+          { text: '由零開始，快啲覆到客同整理筆記（Stage 1）', score: 0 },
+          { text: '拆解條款、核保文書、FNA 同拒絕處理（Stage 1 進階）', score: 1 },
+          { text: '用 Antigravity 自動化生成簡報、整理檔案同封裝團隊 Skills（Stage 2）', score: 2 }
+        ]
+      }
+    ];
+
+    let activeCategory = 'all';
+
+    function switchTab(tab) {
+      ['curriculum', 'prompts', 'decks', 'quiz', 'compliance'].forEach(t => {
+        document.getElementById('panel-' + t).classList.toggle('hidden', t !== tab);
+        const btn = document.getElementById('tab-' + t);
+        if (t === tab) {
+          btn.classList.add('border-[var(--primary)]', 'text-[var(--primary)]', 'font-semibold');
+          btn.classList.remove('border-transparent', 'text-[var(--muted-foreground)]', 'font-medium');
+        } else {
+          btn.classList.remove('border-[var(--primary)]', 'text-[var(--primary)]', 'font-semibold');
+          btn.classList.add('border-transparent', 'text-[var(--muted-foreground)]', 'font-medium');
+        }
+      });
+    }
+
+    function setCategory(cat) {
+      activeCategory = cat;
+      document.querySelectorAll('.cat-pill').forEach(btn => {
+        const isSelected = btn.getAttribute('data-cat') === cat;
+        btn.className = isSelected
+          ? 'cat-pill px-3 py-1 text-xs font-medium rounded-full bg-[var(--primary)] text-[var(--primary-foreground)]'
+          : 'cat-pill px-3 py-1 text-xs font-medium rounded-full bg-[var(--secondary)] text-[var(--secondary-foreground)]';
+      });
+      renderPrompts();
+    }
+
+    function renderPrompts() {
+      const q = document.getElementById('searchInput').value.trim().toLowerCase();
+      const lvl = document.getElementById('levelFilter').value;
+      const grid = document.getElementById('promptGrid');
+
+      const filtered = PROMPTS.filter(p => {
+        const matchCat = activeCategory === 'all' || p.cat === activeCategory;
+        const matchLvl = lvl === 'all' || p.level === lvl;
+        const matchQ = !q || p.title.toLowerCase().includes(q) || p.desc.toLowerCase().includes(q) || p.prompt.toLowerCase().includes(q) || p.cat.toLowerCase().includes(q) || p.tool.toLowerCase().includes(q);
+        return matchCat && matchLvl && matchQ;
+      });
+
+      if (filtered.length === 0) {
+        grid.innerHTML = `<div class="col-span-full text-center py-10 text-sm text-[var(--muted-foreground)]">找不到符合條件的 Prompt，試下轉其他關鍵字或篩選條件。</div>`;
+        return;
+      }
+
+      grid.innerHTML = filtered.map(p => `
+        <article class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 flex flex-col justify-between gap-3">
+          <div class="space-y-2">
+            <div class="flex items-center justify-between gap-2">
+              <div class="flex items-center gap-1.5 flex-wrap">
+                <span class="px-2 py-0.5 text-xs font-semibold rounded bg-[var(--primary)] text-[var(--primary-foreground)]">${p.level === 'L4' ? 'Stage 2' : 'Stage 1'}</span>
+                <span class="px-2 py-0.5 text-xs rounded bg-[var(--secondary)] text-[var(--secondary-foreground)]">${p.cat}</span>
+                <span class="px-2 py-0.5 text-xs rounded border border-[var(--border)] text-[var(--muted-foreground)]">${p.tool}</span>
+              </div>
+              <button onclick="copyPrompt(${p.id})" class="px-2.5 py-1 text-xs font-semibold rounded-md bg-[var(--primary)] text-[var(--primary-foreground)] hover:opacity-90 shrink-0">
+                複製 Prompt
+              </button>
+            </div>
+            <h3 class="text-sm sm:text-base font-bold">${p.title}</h3>
+            <p class="text-xs text-[var(--muted-foreground)]">${p.desc}</p>
+            <pre class="p-3 rounded-lg bg-[var(--background)] border border-[var(--border)] text-xs whitespace-pre-wrap font-sans leading-relaxed text-[var(--foreground)]">${escapeHtml(p.prompt)}</pre>
+            ${p.exampleOutput ? `
+            <details class="group rounded-lg border border-[var(--border)] bg-[var(--secondary)]/50">
+              <summary class="cursor-pointer px-3 py-2 text-xs font-semibold text-[var(--primary)] select-none flex items-center justify-between">
+                <span>👁️ 睇真實素材示範（Input ➔ AI 輸出）</span>
+                <span class="text-[var(--muted-foreground)] font-normal">點擊展開</span>
+              </summary>
+              <div class="px-3 pb-3 pt-1 space-y-2 border-t border-[var(--border)] text-xs">
+                <div>
+                  <div class="font-semibold text-[var(--muted-foreground)] mb-0.5">📥 真實輸入示範：</div>
+                  <div class="p-2 rounded bg-[var(--background)] border border-[var(--border)] whitespace-pre-wrap">${escapeHtml(p.exampleInput)}</div>
+                </div>
+                <div>
+                  <div class="font-semibold text-[var(--success)] mb-0.5">📤 AI 實際輸出：</div>
+                  <div class="p-2 rounded bg-[var(--background)] border border-[var(--border)] whitespace-pre-wrap leading-relaxed">${escapeHtml(p.exampleOutput)}</div>
+                </div>
+              </div>
+            </details>` : ''}
+          </div>
+        </article>
+      `).join('');
+    }
+
+    function escapeHtml(str) {
+      return str.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+    }
+
+    function copyPrompt(id) {
+      const item = PROMPTS.find(p => p.id === id);
+      if (!item) return;
+      navigator.clipboard.writeText(item.prompt).then(() => {
+        const toast = document.getElementById('toast');
+        toast.classList.remove('hidden');
+        setTimeout(() => toast.classList.add('hidden'), 2200);
+      });
+    }
+
+    function renderQuiz() {
+      const container = document.getElementById('quizContainer');
+      container.innerHTML = QUIZ_QUESTIONS.map((item, idx) => `
+        <div class="p-4 rounded-xl border border-[var(--border)] space-y-2.5">
+          <div class="text-sm font-semibold">${item.q}</div>
+          <div class="space-y-1.5">
+            ${item.opts.map(opt => `
+              <label class="flex items-center gap-2.5 text-xs sm:text-sm cursor-pointer p-1.5 rounded hover:bg-[var(--secondary)]">
+                <input type="radio" name="q${idx}" value="${opt.score}" class="accent-[var(--primary)]" />
+                <span>${opt.text}</span>
+              </label>
+            `).join('')}
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function calculateQuiz() {
+      let total = 0, answered = 0;
+      QUIZ_QUESTIONS.forEach((_, idx) => {
+        const sel = document.querySelector(`input[name="q${idx}"]:checked`);
+        if (sel) { total += parseInt(sel.value, 10); answered++; }
+      });
+      const res = document.getElementById('quizResult');
+      res.classList.remove('hidden');
+      if (answered < QUIZ_QUESTIONS.length) {
+        res.innerHTML = `<div class="text-sm font-semibold text-[var(--warning)]">請先回答全部 5 條問題再查看分級結果！</div>`;
+        return;
+      }
+      let tier = '', badge = '', advice = '';
+      if (total <= 3) {
+        tier = '🌱 Stage 1 起步組（Gemini 日常慳時間）';
+        badge = '初級入門';
+        advice = '先由第 1 堂的「語音輸入」同「R-C-T-F 公式」開始，試用 Prompt #1 同 #2 覆 WhatsApp 同整理會議摘要。';
+      } else if (total <= 7) {
+        tier = '🌿 Stage 1 深化組（NotebookLM + FNA 對練）';
+        badge = '初級進階';
+        advice = '你已經有基本概念！重點學習第 2 堂 NotebookLM「零老作」條款對比，並用 Prompt #8–#9 做 FNA 與模擬對練。';
+      } else {
+        tier = '🚀 Stage 2 進階組（Antigravity + Buddy 組長）';
+        badge = '進階系統組';
+        advice = '你已準備好進入 Stage 2！學識用 Antigravity 一鍵出 .pptx 簡報、批量整理檔案及封裝團隊 Skills，同時擔任 Stage 1 Buddy 組長。';
+      }
+      res.innerHTML = `
+        <div class="flex items-center justify-between flex-wrap gap-2">
+          <div class="text-base font-bold">${tier}</div>
+          <span class="px-2.5 py-0.5 text-xs font-semibold rounded-full bg-[var(--primary)] text-[var(--primary-foreground)]">${badge}（得分：${total}/10）</span>
+        </div>
+        <p class="text-xs sm:text-sm text-[var(--muted-foreground)] leading-relaxed">${advice}</p>
+      `;
+    }
+
+    function resetQuiz() {
+      document.querySelectorAll('#quizContainer input[type="radio"]').forEach(r => r.checked = false);
+      document.getElementById('quizResult').classList.add('hidden');
+    }
+
+    renderPrompts();
+    renderQuiz();
+  </script>
+</body>
+</html>
